@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { useHoldScreen } from '../misc/screenHold';
+import PageFlip from './PageFlip';
 import "../screenplay/world.css";
 
 // how long to wait before suggesting something might be wrong
@@ -15,7 +16,7 @@ const SlowNote = () => (
 // A screen that's still loading. With a skeleton, the screen's own shape shows
 // at once, so a screen change never passes through a blank frame (inside Shell,
 // the previous screen still stays up for its moment first). Without one, a
-// spinner fades in once the wait is noticeable. Either way, after 12s it says
+// the logo's pages fade in turning once the wait is noticeable. Either way, after 12s it says
 // something may be wrong and offers to try again
 const Loading = ({skeleton}: {skeleton?: ReactNode}) => {
   const [isSlow, setSlow] = useState(false);
@@ -43,7 +44,7 @@ const Loading = ({skeleton}: {skeleton?: ReactNode}) => {
 
   return (
     <div role="status" className="sw sw-rev sw-wait flex min-w-0 flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
-      <span className="sw-spinner" aria-hidden="true" />
+      <PageFlip />
       <span className="sr-only">Loading</span>
       {isSlow && <SlowNote />}
     </div>

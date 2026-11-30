@@ -4,6 +4,8 @@ Every release of Storia's web app (`web/`, published as `storia-web`), newest fi
 
 ## Unreleased
 
+- **Loading:** while a screen loads, Storia's logo turns its pages, the front sheet flipping over like a script page as the revision pages behind step forward, in place of the spinning ring.
+
 ## 0.15.0 (2026-11-30)
 
 - **Settings:** change your name, or your password after entering the current one, from Settings. Your new name shows at once in the sidebar and on home.
