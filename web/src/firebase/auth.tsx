@@ -1,15 +1,23 @@
-import { 
-    signInWithEmailAndPassword, 
-    createUserWithEmailAndPassword, 
+import {
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
     sendPasswordResetEmail,
     sendEmailVerification,
-    signOut 
+    signOut,
+    reauthenticateWithCredential,
+    EmailAuthProvider,
+    updatePassword,
+    deleteUser,
 } from 'firebase/auth';
 
 export {
-    signInWithEmailAndPassword, 
-    createUserWithEmailAndPassword, 
-    sendPasswordResetEmail, 
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    sendPasswordResetEmail,
     sendEmailVerification,
-    signOut
+    signOut,
+    reauthenticateWithCredential,
+    EmailAuthProvider,
+    updatePassword,
+    deleteUser,
 }

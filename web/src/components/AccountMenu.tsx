@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getUser } from "../firebase/database";
-import { rememberUser, seenUser } from "../misc/seen";
+import { onUserChange, rememberUser, seenUser } from "../misc/seen";
 import StrokeIcon from "./screenplay/StrokeIcon";
 import { versionLabel } from "../misc/version";
 
@@ -13,6 +13,8 @@ const AccountMenu = ({onSettings}: {onSettings: () => void}) => {
   const [isOpen, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => onUserChange(setUser), []);
 
   useEffect(() => {
     if (!userId) return;

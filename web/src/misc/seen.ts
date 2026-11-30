@@ -14,9 +14,18 @@ const remember = <T>(key: string, value: T) => { seen.set(key, value); };
 
 const userId = () => sessionStorage.getItem("User ID") ?? "";
 
-// the signed-in writer's profile, for home's greeting and the rail's account
-export const rememberUser = (user: User) => remember("user:" + userId(), user);
+// the signed-in writer's profile, for home's greeting and the rail's account.
+// A change made in Settings reaches the screens already showing it
+const userListeners = new Set<(user: User) => void>();
+export const rememberUser = (user: User) => {
+  remember("user:" + userId(), user);
+  userListeners.forEach(listener => listener(user));
+};
 export const seenUser = () => recall<User>("user:" + userId());
+export const onUserChange = (listener: (user: User) => void) => {
+  userListeners.add(listener);
+  return () => { userListeners.delete(listener); };
+};
 
 // home's lists, which the other screens can also read from
 export const rememberHome = (folders?: Folder[], projects?: Project[]) => {

@@ -22,7 +22,7 @@ import { Props } from "./create/CreateAccount";
 import { useTitle } from "../misc/title";
 import { toMessage } from "@storia/core/misc/errors";
 import { byLatest } from "../misc/sortBlocks";
-import { rememberHome, rememberUser, seenHomeFolders, seenHomeProjects, seenUser } from "../misc/seen";
+import { onUserChange, rememberHome, rememberUser, seenHomeFolders, seenHomeProjects, seenUser } from "../misc/seen";
 import "../screenplay/world.css";
 import ShowRail from "../components/ShowRail";
 
@@ -50,6 +50,7 @@ const Home = (props: HomeProps) => {
   const [folders, setFolders] = useState<Folder[] | undefined>(seenHomeFolders);
   const [projects, setProjects] = useState<Project[] | undefined>(seenHomeProjects);
   const [user, setUser] = useState<User | undefined>(seenUser);
+  useEffect(() => onUserChange(setUser), []);
   const [loadError, setLoadError] = useState<string>();
 
   const [showNewFolder, setShowNewFolder] = useState(false);

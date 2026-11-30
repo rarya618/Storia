@@ -1,4 +1,4 @@
-import { getDoc, where, getDocs, setDoc, doc } from "firebase/firestore";
+import { getDoc, where, getDocs, setDoc, updateDoc, doc } from "firebase/firestore";
 import { db, rtdb } from "./main";
 import { Folder, Project } from "@storia/core/datatypes/Block";
 import { User } from "@storia/core/datatypes/User";
@@ -97,7 +97,11 @@ const getUser = async (userId: string) => {
   }
 }
 
-// create a Project in RTDB
+// the writer's name, as the account menu, home's greeting and the title page show it
+const updateUserName = (userId: string, name: {firstName: string, lastName: string}) =>
+  updateDoc(doc(db, "users", userId), name);
+
+// create a Folder in RTDB
 async function writeFolderData(folder: Folder) {
   await set(ref(rtdb, 'folders/' + folder.id), {...folder});
 }
@@ -282,7 +286,7 @@ async function changeBoard(projectId: string, change: (board: Board) => Board) {
 }
 
 export {
-  addUser, getUser, isInvited, touchParents,
+  addUser, getUser, updateUserName, isInvited, touchParents,
   updateFolderDetails, deleteFolder,
   updateProjectDetails, updateDocumentDetails, deleteProject, deleteDocument,
   getProjectsQueryForOwner, getFoldersQueryForOwner,

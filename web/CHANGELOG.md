@@ -4,6 +4,8 @@ Every release of Storia's web app (`web/`, published as `storia-web`), newest fi
 
 ## Unreleased
 
+- **Settings:** change your name, or your password after entering the current one, from Settings. Your new name shows at once in the sidebar and on home.
+
 ## 0.14.4 (2026-11-27)
 
 - **Editor:** the scenes sidebar ends with your account, as the folder sidebar does: your name, opening onto Settings, Log out, your plan and the app's version.
