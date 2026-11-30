@@ -4,6 +4,8 @@ Every release of Storia's web app (`web/`, published as `storia-web`), newest fi
 
 ## Unreleased
 
+## 0.15.0 (2026-11-30)
+
 - **Settings:** change your name, or your password after entering the current one, from Settings. Your new name shows at once in the sidebar and on home.
 - **Settings:** choose how your exported scripts are set: the author on the title page (a pen name or a writing team), A4 or US Letter paper, and scene numbers in the PDF's margins. They're kept with your account, so they're the same on every computer. A4 pages break in the same places as Letter, so page counts don't change.
 - **Settings:** Export all scripts downloads every draft you have as a Fountain file, in one ZIP arranged by folder and project, so you can keep your own copy.
