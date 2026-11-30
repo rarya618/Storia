@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-25T07:46:50+00:00",
+  "generatedAt": "2026-11-26T22:25:42+00:00",
   "title": "Design System: Storia",
   "extensions": {
     "colorMeta": {
@@ -461,7 +461,7 @@
     "typographyMeta": {
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "\"Storia\" in the rail header at text-xl, and in the bar while a left rail is hidden."
+        "purpose": "\"Storia\" in the rail and, with the rail hidden, in the bar, led by the icon (the S on its stack of revision pages) at 1.3em, sized to the letters."
       },
       "display": {
         "displayName": "Display",
@@ -489,7 +489,7 @@
       },
       "control": {
         "displayName": "Control",
-        "purpose": "Buttons and revision chips."
+        "purpose": "Buttons at text-base (40px tall) and revision chips at text-sm."
       },
       "meta": {
         "displayName": "Meta",
@@ -497,7 +497,7 @@
       },
       "script": {
         "displayName": "Script",
-        "purpose": "The screenplay in the editor, at industry metrics."
+        "purpose": "The screenplay in the editor, at industry metrics; 16px on screen, a narrower page wrapping instead of shrinking, phones included (edge to edge there, with roomier indents)."
       },
       "sheet": {
         "displayName": "Sheet",
@@ -630,7 +630,7 @@
       "refersTo": "button-primary",
       "description": "A plain bold button with a strong hairline, and the one solid ink primary per surface.",
       "html": "<div class=\"ds-btns\"><button class=\"ds-btn\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6 V18 M6 12 H18\"/></svg>New folder</button><button class=\"ds-btn ds-primary\">New project</button></div>",
-      "css": ".ds-btns{display:flex;gap:12px;padding:16px;background:#fff;font-family:Figtree,system-ui,sans-serif;color:#1B1B1F}.ds-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:1px solid #CFC8BC;border-radius:8px;background:#fff;color:#1B1B1F;font:inherit;font-size:14px;line-height:20px;font-weight:700;cursor:pointer;transition:border-color 120ms,background-color 120ms}.ds-btn:hover{border-color:#1B1B1F}.ds-btn:active{background:#F7F5F1}.ds-btn:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}.ds-primary{background:#1B1B1F;border-color:#1B1B1F;color:#fff}.ds-primary:hover{background:#3A3A40;border-color:#3A3A40}.ds-primary:active{background:#1B1B1F}"
+      "css": ".ds-btns{display:flex;gap:12px;padding:16px;background:#fff;font-family:Figtree,system-ui,sans-serif;color:#1B1B1F}.ds-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:1px solid #CFC8BC;border-radius:8px;background:#fff;color:#1B1B1F;font:inherit;font-size:16px;line-height:24px;font-weight:700;cursor:pointer;transition:border-color 120ms,background-color 120ms}.ds-btn:hover{border-color:#1B1B1F}.ds-btn:active{background:#F7F5F1}.ds-btn:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}.ds-primary{background:#1B1B1F;border-color:#1B1B1F;color:#fff}.ds-primary:hover{background:#3A3A40;border-color:#3A3A40}.ds-primary:active{background:#1B1B1F}"
     },
     {
       "name": "Input",
@@ -684,9 +684,9 @@
       "name": "Account Menu",
       "kind": "nav",
       "refersTo": "menu",
-      "description": "Home's account menu: a Float surface with the writer's name, Settings and Log out, then the plan.",
-      "html": "<div class=\"ds-menu\"><div class=\"ds-mh\"><p class=\"ds-mn\">Sam Okafor</p><p class=\"ds-mm\">sam@example.com</p></div><div class=\"ds-mi\"><button>Settings</button><button>Log out</button></div><p class=\"ds-mf\">Free plan</p></div>",
-      "css": ".ds-menu{width:288px;padding:6px 0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0 / 0.05),0 4px 16px rgb(0 0 0 / 0.08);font-family:Figtree,system-ui,sans-serif;color:#1B1B1F}.ds-menu p{margin:0}.ds-mh{padding:8px 16px 12px;border-bottom:1px solid #EFEBE4}.ds-mn{font-size:16px;line-height:24px;font-weight:700}.ds-mm,.ds-mf{font-size:14px;line-height:20px;color:#57534E}.ds-mi{padding:4px 0}.ds-mi button{display:block;width:100%;padding:10px 16px;border:0;background:none;text-align:left;font:inherit;font-size:16px;line-height:24px;color:#1B1B1F;cursor:pointer;transition:background-color 120ms}.ds-mi button:hover{background:#EFEBE4}.ds-mi button:focus-visible{outline:2px solid #1B1B1F;outline-offset:-2px}.ds-mf{padding:10px 16px 4px;border-top:1px solid #EFEBE4}"
+      "description": "At the foot of the folder rail and the editor's scenes rail: a rail row with the writer's name alone and a dots icon, opening upward as a Float menu with Settings and Log out, then the plan and version.",
+      "html": "<div class=\"ds-menu\"><div class=\"ds-mi\"><button>Settings</button><button>Log out</button></div><p class=\"ds-mf\">Free plan · Version 0.14.4 · b5258ea</p></div><button class=\"ds-acct\"><span>Sam Okafor</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 12h.01M12 12h.01M18 12h.01\"/></svg></button>",
+      "css": ".ds-menu{width:264px;margin:0 8px 8px;padding:6px 0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0 / 0.05),0 4px 16px rgb(0 0 0 / 0.08);font-family:Figtree,system-ui,sans-serif;color:#1B1B1F}.ds-menu p{margin:0}.ds-mi{padding:4px 0}.ds-mi button{display:block;width:100%;padding:10px 16px;border:0;background:none;text-align:left;font:inherit;font-size:16px;line-height:24px;color:#1B1B1F;cursor:pointer;transition:background-color 120ms}.ds-mi button:hover{background:#EFEBE4}.ds-mi button:focus-visible{outline:2px solid #1B1B1F;outline-offset:-2px}.ds-mf{padding:10px 16px 4px;border-top:1px solid #EFEBE4;font-size:14px;line-height:20px;color:#57534E}.ds-acct{display:flex;align-items:center;justify-content:space-between;width:280px;padding:8px;border:0;border-top:1px solid #E6E1D8;background:#F3F1EC;font-family:Figtree,system-ui,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1B1B1F;border-radius:0;cursor:pointer;transition:background-color 120ms}.ds-acct:hover{background:#E9E5DE}.ds-acct:focus-visible{outline:2px solid #1B1B1F;outline-offset:-2px}"
     },
     {
       "name": "New Card",
@@ -700,9 +700,9 @@
       "name": "Editor Bar and Status",
       "kind": "custom",
       "refersTo": "status-bar",
-      "description": "The editor bar with the document name, its revision chip and save status over the page edge in its revision colour, and the floating status bar.",
-      "html": "<div class=\"ds-ed\"><header class=\"ds-eh\"><a class=\"ds-back\" href=\"#\" aria-label=\"Back to Paper Boats\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 6 L8 12 L14 18\"/></svg></a><div class=\"ds-et\"><p><b>Draft two</b><span class=\"ds-chip\">Blue pages</span></p><p class=\"ds-st\" role=\"status\">Updated at 09:21 AM</p></div></header><div class=\"ds-edge\"></div><div class=\"ds-bar\"><span>698 words</span><select><option>Action</option><option>Character</option></select><span>Scene 1</span><span>4:04</span></div></div>",
-      "css": ".ds-ed{width:520px;background:#fff;font-family:Figtree,system-ui,sans-serif;color:#1B1B1F}.ds-eh{display:flex;align-items:center;gap:8px;height:64px;padding:0 14px}.ds-back{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:#EFEBE4;color:#57534E;transition:color 120ms}.ds-back:hover{color:#1B1B1F}.ds-back:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}.ds-et p{margin:0;display:flex;align-items:center;gap:8px}.ds-et b{font-size:16px;line-height:24px;font-weight:700}.ds-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:9999px;border:1px solid #8FB6EA;background:#CFE3FF;font-size:14px;font-weight:700}.ds-st{font-size:14px;line-height:20px;color:#57534E}.ds-edge{height:6px;background:#CFE3FF;border-bottom:1px solid #8FB6EA}.ds-bar{display:inline-flex;align-items:center;gap:8px;height:48px;margin:24px 16px;padding:0 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0 / 0.05),0 4px 16px rgb(0 0 0 / 0.08);font-size:14px;font-variant-numeric:tabular-nums}.ds-bar span{padding:0 8px;white-space:nowrap}.ds-bar select{height:36px;width:160px;padding:0 28px 0 10px;border:1px solid #CFC8BC;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:#1B1B1F;transition:border-color 120ms}.ds-bar select:hover{border-color:#1B1B1F}.ds-bar select:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}"
+      "description": "The editor's 64px bar: the script's name as a button with a chevron opening where it sits, which draft it is in words (never a chip), the save status and the dot menu; and the floating status bar.",
+      "html": "<div class=\"ds-ed\"><header class=\"ds-eh\"><div class=\"ds-et\"><button class=\"ds-name\" aria-haspopup=\"true\">Draft two<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 10 L12 15 L17 10\"/></svg></button><span class=\"ds-dr\" title=\"Blue pages\">· 2nd draft</span></div><p class=\"ds-st\" role=\"status\">Updated at 09:21 AM</p><button class=\"ds-icon\" aria-label=\"More\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 12h.01M12 12h.01M18 12h.01\"/></svg></button></header><div class=\"ds-bar\"><span>p. 12 of 48</span><select><option>Action ⌥⌘2</option><option>Character ⌥⌘3</option></select><span>Scene 4 of 31</span><span>4:04</span></div></div>",
+      "css": ".ds-ed{width:560px;background:#fff;font-family:Figtree,system-ui,sans-serif;color:#1B1B1F}.ds-eh{display:flex;align-items:center;gap:8px;height:64px;padding:0 14px}.ds-et{display:flex;flex:1;min-width:0;align-items:center;gap:8px}.ds-name{display:flex;align-items:center;gap:4px;padding:4px 6px;border:0;border-radius:6px;background:none;font:inherit;font-size:16px;line-height:24px;font-weight:700;color:#1B1B1F;cursor:pointer;transition:background-color 120ms}.ds-name svg{color:#57534E}.ds-name:hover{background:#EFEBE4}.ds-name:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}.ds-dr,.ds-st{margin:0;font-size:14px;line-height:20px;color:#57534E;white-space:nowrap}.ds-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:8px;background:none;color:#57534E;cursor:pointer;transition:background-color 120ms,color 120ms}.ds-icon:hover{background:#EFEBE4;color:#1B1B1F}.ds-icon:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}.ds-bar{display:inline-flex;align-items:center;gap:8px;height:48px;margin:24px 16px;padding:0 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0 / 0.05),0 4px 16px rgb(0 0 0 / 0.08);font-size:14px;font-variant-numeric:tabular-nums}.ds-bar span{padding:0 8px;white-space:nowrap}.ds-bar select{height:36px;padding:0 28px 0 10px;border:1px solid #CFC8BC;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:#1B1B1F;transition:border-color 120ms}.ds-bar select:hover{border-color:#1B1B1F}.ds-bar select:focus-visible{outline:2px solid #1B1B1F;outline-offset:2px}"
     }
   ],
   "narrative": {
@@ -775,6 +775,7 @@
       "Don't set interface text at an arbitrary pixel size, or below `text-sm` outside the scene rail's Meta; only the script page and the sheets' miniature script keep exact sizes.",
       "Don't set interface labels in uppercase with wide tracking, or add eyebrow labels above headings.",
       "Don't put shadows on the rail, the bar, headings or rules.",
+      "Don't put a pill (a revision chip, a tag, a status badge) in a bar or header; say it in words, in Quiet Ink.",
       "Don't use Courier Prime for interface text, or Figtree inside the script."
     ]
   }
