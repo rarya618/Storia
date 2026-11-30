@@ -4,6 +4,8 @@ import StrokeIcon from "./StrokeIcon";
 
 type ExportDialogProps = {
   name: string,
+  // how the PDF is set, from Settings ("A4, scenes numbered")
+  pdfNote?: string,
   // makes the PDF and hands it over, unless wanted() says the writer has since closed the dialog
   onPdf: (wanted: () => boolean) => Promise<void>,
   onFountain: () => void,
@@ -18,7 +20,7 @@ const FAILED = "The PDF couldn't be made. Check your connection and try again.";
 // takes a moment to make, so its row says so with a spinner while the others
 // wait; if it fails, the row says why and takes the focus back for another try.
 // Closing the dialog meanwhile drops it
-const ExportDialog = ({name, onPdf, onFountain, onClose}: ExportDialogProps) => {
+const ExportDialog = ({name, pdfNote, onPdf, onFountain, onClose}: ExportDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pdfRef = useRef<HTMLButtonElement>(null);
   const open = useRef(true);
@@ -54,7 +56,7 @@ const ExportDialog = ({name, onPdf, onFountain, onClose}: ExportDialogProps) => 
   };
 
   const choices = [
-    {id: "pdf", title: "Download PDF", text: "Pages ready to print or send, with a title page.", run: makePdf},
+    {id: "pdf", title: "Download PDF", text: "Pages ready to print or send, with a title page." + (pdfNote ? " " + pdfNote + "." : ""), run: makePdf},
     {id: "fountain", title: "Download Fountain", text: "A plain-text file most screenwriting apps can open.", run: onFountain},
   ];
 

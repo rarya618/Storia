@@ -35,4 +35,18 @@ describe("scriptPdf", () => {
     expect(pdf.getPageCount()).toBe(1);
     expect(pdf.getTitle()).toBe("Untitled");
   });
+
+  it("sets the same pages on A4, at A4's size", async () => {
+    const letter = await PDFDocument.load(await scriptPdf({blocks, title: "T"}, fonts));
+    const a4 = await PDFDocument.load(await scriptPdf({blocks, title: "T", paper: "a4"}, fonts));
+    expect(a4.getPageCount()).toBe(letter.getPageCount());
+    expect(a4.getPage(1).getSize()).toEqual({width: 595.28, height: 841.89});
+  });
+
+  it("adds scene numbers only when asked", async () => {
+    const plain = await scriptPdf({blocks, title: "T"}, fonts);
+    const numbered = await scriptPdf({blocks, title: "T", sceneNumbers: true}, fonts);
+    // two more runs of text on the first page: the number in each margin
+    expect(numbered.byteLength).toBeGreaterThan(plain.byteLength);
+  });
 });

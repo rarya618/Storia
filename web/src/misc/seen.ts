@@ -2,6 +2,7 @@ import { Folder, Project } from "@storia/core/datatypes/Block";
 import Document from "@storia/core/datatypes/Document";
 import { User } from "@storia/core/datatypes/User";
 import { Board } from "@storia/core/board/board";
+import { Settings } from "@storia/core/datatypes/Settings";
 
 // What this tab has last seen of the writer's folders, projects and documents.
 // A screen starts from it, so it draws its content on its first frame instead
@@ -26,6 +27,9 @@ export const onUserChange = (listener: (user: User) => void) => {
   userListeners.add(listener);
   return () => { userListeners.delete(listener); };
 };
+
+export const rememberSettings = (settings: Settings) => remember("settings:" + userId(), settings);
+export const seenSettings = () => recall<Settings>("settings:" + userId());
 
 // home's lists, which the other screens can also read from
 export const rememberHome = (folders?: Folder[], projects?: Project[]) => {

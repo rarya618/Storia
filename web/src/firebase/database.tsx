@@ -3,6 +3,7 @@ import { db, rtdb } from "./main";
 import { Folder, Project } from "@storia/core/datatypes/Block";
 import { User } from "@storia/core/datatypes/User";
 import { equalTo, get, orderByChild, query, ref, runTransaction, set, update } from "firebase/database";
+import { Settings } from "@storia/core/datatypes/Settings";
 import { inviteKey } from "@storia/core/misc/invites";
 import { Board, readBoard } from "@storia/core/board/board";
 import { ScriptBlock } from "@storia/core/screenplay/types";
@@ -285,7 +286,14 @@ async function changeBoard(projectId: string, change: (board: Board) => Board) {
   }
 }
 
+// what the writer has chosen for their scripts (readSettings fills in the rest)
+const getSettingsRef = (userId: string) => ref(rtdb, 'settings/' + userId);
+
+// change some of the writer's settings, leaving the others as they are
+const changeSettings = (userId: string, change: Partial<Settings>) => update(getSettingsRef(userId), change);
+
 export {
+  getSettingsRef, changeSettings,
   addUser, getUser, updateUserName, isInvited, touchParents,
   updateFolderDetails, deleteFolder,
   updateProjectDetails, updateDocumentDetails, deleteProject, deleteDocument,

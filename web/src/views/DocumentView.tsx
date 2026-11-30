@@ -32,6 +32,8 @@ import DeleteDocument from "./edit/DeleteDocument";
 import { generateDate } from "../misc/forms";
 import { randomString } from "@storia/core/misc/randomString";
 import ExportDialog from "../components/screenplay/ExportDialog";
+import { useSettings } from "../misc/settings";
+import { authorFor } from "@storia/core/datatypes/Settings";
 import HistoryDialog from "../components/screenplay/HistoryDialog";
 import { keepVersion } from "../firebase/history";
 import { VERSION_EVERY_MS } from "@storia/core/screenplay/history";
@@ -112,7 +114,9 @@ const DocumentView = () => {
   const [folder, setFolder] = useState(() => seenParents(documentId).folder);
   const [projectDocs, setProjectDocs] = useState<ProjectDocument[]>(() => seenParents(documentId).docs);
   const [board, setBoard] = useState<Board | undefined>(() => { const projectId = seenDocument(documentId)?.projectId; return projectId ? seenBoard(projectId) : undefined; });
-  const [author, setAuthor] = useState<string>();
+  const [accountName, setAccountName] = useState<string>();
+  const {settings} = useSettings();
+  const author = authorFor(settings, accountName);
   const [loadError, setLoadError] = useState<string>();
   const [notFound, setNotFound] = useState(false);
 
@@ -207,7 +211,7 @@ const DocumentView = () => {
       if (data.lastUpdated) setSavedAt(new Date(data.lastUpdated));
 
       getUser(data.owner).then(user => {
-        if (!cancelled && user) setAuthor(user.firstName + " " + user.lastName);
+        if (!cancelled && user) setAccountName(user.firstName + " " + user.lastName);
       });
     }).catch(error => !cancelled && setLoadError(toMessage(error)));
 
@@ -559,7 +563,7 @@ const DocumentView = () => {
   // PDF finished after the writer closed the dialog is let go
   const exportPdf = async (wanted: () => boolean) => {
     try {
-      const file = await makePdf({blocks, title: doc.name, author});
+      const file = await makePdf({blocks, title: doc.name, author, paper: settings.paper, sceneNumbers: settings.sceneNumbers});
       if (!wanted()) return;
       download(file, fileName(doc.name, "pdf"));
     } catch (error) {
@@ -605,7 +609,7 @@ const DocumentView = () => {
   return (
     <div className="sw sw-rev sw-screen-in flex h-screen w-screen">
       {showExport && (
-        <ExportDialog name={doc.name} onPdf={exportPdf} onFountain={exportFountain} onClose={() => setShowExport(false)} />
+        <ExportDialog name={doc.name} pdfNote={(settings.paper === "a4" ? "A4" : "US Letter") + (settings.sceneNumbers ? ", scenes numbered" : "")} onPdf={exportPdf} onFountain={exportFountain} onClose={() => setShowExport(false)} />
       )}
       {showHistory && (
         <HistoryDialog documentId={doc.id} name={doc.name} current={latest.current ?? blocks} onRestore={restoreVersion} onClose={() => setShowHistory(false)} />

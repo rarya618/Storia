@@ -98,7 +98,7 @@
   transition: background-color 120ms, color 120ms;
 }
 .sw-seg button:hover { color: var(--ui); }
-.sw-seg button[aria-selected="true"] {
+.sw-seg button[aria-selected="true"], .sw-seg button[aria-checked="true"] {
   background: var(--paper);
   color: var(--ui);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.04);
@@ -601,7 +601,7 @@ a.sw-card:active, button.sw-card:active { background: var(--tint); box-shadow: n
    36px, and the page's top edge shows its revision colour */
 .sw-rev .sw-seg { padding: 3px; border-radius: 10px; background: var(--rail-hover); }
 .sw-rev .sw-seg button { @apply text-sm; height: 32px; border-radius: 7px; font-weight: 600; }
-.sw-rev .sw-seg button[aria-selected="true"] { box-shadow: 0 1px 2px rgb(27 27 31 / 0.1), 0 0 0 1px var(--hair); }
+.sw-rev .sw-seg button[aria-selected="true"], .sw-rev .sw-seg button[aria-checked="true"] { box-shadow: 0 1px 2px rgb(27 27 31 / 0.1), 0 0 0 1px var(--hair); }
 .sw-rev .sw-field { height: 36px; border-radius: 8px; padding: 0 10px; border-color: var(--hair-strong); }
 .sw-rev .sw-field input { @apply text-sm; }
 .sw-rev .sw-field:focus-within { border-color: var(--ui); box-shadow: 0 0 0 1px var(--ui); }

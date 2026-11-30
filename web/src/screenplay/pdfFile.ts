@@ -1,4 +1,4 @@
-import { ScriptBlock } from "@storia/core/screenplay/types";
+import type { PdfScript } from "./pdf";
 
 import regular from "./fonts/CourierPrime_400Regular.ttf?url";
 import bold from "./fonts/CourierPrime_700Bold.ttf?url";
@@ -13,7 +13,7 @@ const load = async (url: string) => {
 
 // the script as a PDF file. The PDF code and the fonts load only when one is
 // made, so the editor doesn't carry them
-export const makePdf = async (script: {blocks: ScriptBlock[], title: string, author?: string}) => {
+export const makePdf = async (script: PdfScript) => {
   const [{scriptPdf}, ...files] = await Promise.all([import("./pdf"), load(regular), load(bold), load(italic), load(boldItalic)]);
   const bytes = await scriptPdf(script, {regular: files[0], bold: files[1], italic: files[2], boldItalic: files[3]});
   return new Blob([bytes as BlobPart], {type: "application/pdf"});

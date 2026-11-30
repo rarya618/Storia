@@ -7,6 +7,8 @@ import { useModal } from "../misc/modal";
 import { onUserChange, rememberUser, seenUser } from "../misc/seen";
 import StrokeIcon from "../components/screenplay/StrokeIcon";
 import AccountSection from "../components/settings/AccountSection";
+import ScriptSection from "../components/settings/ScriptSection";
+import { useSettings } from "../misc/settings";
 import "../screenplay/world.css";
 
 // settings: a native modal <dialog> like the create dialog, holding the
@@ -20,6 +22,7 @@ const SettingsView = ({toggleSettings}: {toggleSettings: () => void}) => {
   const [loaded, setLoaded] = useState<"ok" | "failed" | undefined>(() => seenUser() ? "ok" : undefined);
   const dialogRef = useRef<HTMLDialogElement>(null);
   useModal(dialogRef, toggleSettings);
+  const {settings, loaded: settingsLoaded} = useSettings();
 
   useEffect(() => onUserChange(setUser), []);
 
@@ -47,6 +50,7 @@ const SettingsView = ({toggleSettings}: {toggleSettings: () => void}) => {
 
         <div className="flex flex-col gap-6">
           <AccountSection user={user} loaded={loaded} />
+          <ScriptSection settings={settings} loaded={settingsLoaded} accountName={user && [user.firstName, user.lastName].filter(Boolean).join(" ")} />
         </div>
       </div>
     </dialog>

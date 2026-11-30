@@ -49,6 +49,24 @@
         ".read": "auth != null && auth.token.email_verified == true && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true && (data.exists() ? data.child('owner').val() == auth.uid : root.child('documents').child($documentId).child('owner').val() == auth.uid)",
         ".write": "auth != null && auth.token.email_verified == true && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true && (data.exists() ? data.child('owner').val() == auth.uid : (!newData.exists() || newData.child('owner').val() == auth.uid)) && (!newData.exists() || newData.child('owner').val() == auth.uid) && (!newData.exists() || root.child('documents').child($documentId).child('owner').val() == auth.uid)"
       }
+    },
+    "settings": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified == true && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true && auth.uid == $uid",
+        ".write": "auth != null && auth.token.email_verified == true && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true && auth.uid == $uid",
+        "author": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "sceneNumbers": {
+          ".validate": "newData.isBoolean()"
+        },
+        "paper": {
+          ".validate": "newData.val() == 'letter' || newData.val() == 'a4'"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }
