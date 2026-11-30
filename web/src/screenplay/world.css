@@ -194,54 +194,6 @@
 /* !important to outrun index.css, which cuts every other animation to nothing under reduced motion */
 @media (prefers-reduced-motion: reduce) { .sw-spinner { animation-duration: 2400ms !important; } }
 
-/* the screen loader (components/PageFlip.tsx): the logo's stack of revision pages,
-   in the favicon's 64 units (--u). Four pages share one 2400ms loop, a quarter
-   apart: a page fades in at the back (18deg, turned on the stack's bottom-left
-   corner), steps to 9deg, then to the front, where its edge turns ink, and then
-   turns over its left edge like a script page while the others step up. At the
-   start the loop shows the logo exactly: white in front, blue, then pink */
-.sw-flip { position: relative; display: inline-block; flex: none; width: calc(var(--u) * 64); height: calc(var(--u) * 64); }
-.sw-flip-page {
-  position: absolute;
-  left: calc(var(--u) * 12);
-  top: calc(var(--u) * 11);
-  width: calc(var(--u) * 30);
-  height: calc(var(--u) * 42);
-  border-radius: calc(var(--u) * 3.5);
-  background: var(--paper-color);
-  transform-origin: left bottom;
-  animation: sw-flip 2400ms linear infinite backwards;
-  animation-delay: calc((var(--i) * 0.25 - 0.66) * 2400ms);
-}
-/* the S is on the front only: it leaves as the turning page goes edge-on (about
-   84%, on the turn's curve), so the page's back is plain paper. Its own loop,
-   since backface-visibility gives way once the page starts fading */
-.sw-flip-page svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: sw-flip-ink 2400ms step-end infinite backwards; animation-delay: inherit; }
-@keyframes sw-flip-ink { 0% { opacity: 1; } 84% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes sw-flip {
-  0% { opacity: 0; z-index: 1; transform: perspective(calc(var(--u) * 140)) rotate(18deg); box-shadow: inset 0 0 0 calc(var(--u) * 2.2) var(--edge-color); }
-  12% { opacity: 1; z-index: 1; transform: perspective(calc(var(--u) * 140)) rotate(18deg); }
-  25% { z-index: 1; transform: perspective(calc(var(--u) * 140)) rotate(18deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  37%, 50% { z-index: 2; transform: perspective(calc(var(--u) * 140)) rotate(9deg); box-shadow: inset 0 0 0 calc(var(--u) * 2.2) var(--edge-color); }
-  50% { animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  62% { z-index: 3; transform: perspective(calc(var(--u) * 140)) rotate(0deg) rotateY(0deg); box-shadow: inset 0 0 0 calc(var(--u) * 3.2) #1B1B1F; }
-  75% { opacity: 1; z-index: 4; transform: perspective(calc(var(--u) * 140)) rotate(0deg) rotateY(0deg); box-shadow: inset 0 0 0 calc(var(--u) * 3.2) #1B1B1F; animation-timing-function: cubic-bezier(0.4, 0, 0.7, 1); }
-  /* the turning page stays solid until it has nearly turned over */
-  82% { opacity: 1; animation-timing-function: linear; }
-  90%, 100% { opacity: 0; z-index: 4; transform: perspective(calc(var(--u) * 140)) rotate(0deg) rotateY(-160deg); box-shadow: inset 0 0 0 calc(var(--u) * 3.2) #1B1B1F; }
-}
-/* reduced motion: the logo stands still and breathes. !important to outrun index.css */
-@media (prefers-reduced-motion: reduce) {
-  .sw-flip { animation: sw-flip-breathe 2400ms ease-in-out infinite !important; }
-  .sw-flip-page, .sw-flip-page svg { animation: none !important; }
-  .sw-flip-page { box-shadow: inset 0 0 0 calc(var(--u) * 2.2) var(--edge-color); }
-  .sw-flip-page:nth-child(1) { z-index: 3; box-shadow: inset 0 0 0 calc(var(--u) * 3.2) #1B1B1F; }
-  .sw-flip-page:nth-child(2) { z-index: 2; transform: rotate(9deg); }
-  .sw-flip-page:nth-child(3) { z-index: 1; transform: rotate(18deg); }
-  .sw-flip-page:nth-child(4) { display: none; }
-}
-@keyframes sw-flip-breathe { 50% { opacity: 0.45; } }
-
 /* screen changes: the rail holds still and the new page settles onto the desk,
    a short fade with a 6px drop, decelerating like paper coming to rest */
 .sw-enter { animation: sw-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }

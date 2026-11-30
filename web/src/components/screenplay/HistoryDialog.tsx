@@ -7,6 +7,7 @@ import { toMessage } from "@storia/core/misc/errors";
 import { getVersionContent, getVersionsRef } from "../../firebase/history";
 import { useModal } from "../../misc/modal";
 import StrokeIcon from "./StrokeIcon";
+import PageFlip from "../PageFlip";
 
 type HistoryDialogProps = {
   documentId: string,
@@ -219,7 +220,7 @@ const HistoryDialog = ({documentId, name, current, onRestore, onClose}: HistoryD
             {listError ? (
               <p role="alert" className="px-3 py-2 text-sm text-[color:var(--signal)]">{listError}</p>
             ) : !versions ? (
-              <div className="flex justify-center py-10"><span className="sw-spinner" aria-hidden="true" /><span className="sr-only">Loading</span></div>
+              <div className="sw-wait flex justify-center py-10"><PageFlip size={40} /><span className="sr-only">Loading</span></div>
             ) : days.length === 0 ? (
               <p className="px-3 pt-4 text-sm text-[color:var(--muted)]">No earlier versions yet. The first is kept as soon as you change something.</p>
             ) : days.map(day => (
@@ -274,7 +275,7 @@ const HistoryDialog = ({documentId, name, current, onRestore, onClose}: HistoryD
             {previewError ? (
               <p role="alert" className="px-6 py-4 text-sm text-[color:var(--signal)]">{previewError}</p>
             ) : selected && !lines ? (
-              <div className="flex justify-center py-16"><span className="sw-spinner" aria-hidden="true" /><span className="sr-only">Loading</span></div>
+              <div className="sw-wait flex justify-center py-16"><PageFlip /><span className="sr-only">Loading</span></div>
             ) : lines ? (
               <div className="px-4 pb-10">
                 <div className="sp-page sp-diff mx-auto" style={{"--sp-size": "14px"} as CSSProperties}>
