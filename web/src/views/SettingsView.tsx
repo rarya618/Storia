@@ -8,6 +8,8 @@ import { onUserChange, rememberUser, seenUser } from "../misc/seen";
 import StrokeIcon from "../components/screenplay/StrokeIcon";
 import AccountSection from "../components/settings/AccountSection";
 import ScriptSection from "../components/settings/ScriptSection";
+import DataSection from "../components/settings/DataSection";
+import { authorFor } from "@storia/core/datatypes/Settings";
 import { useSettings } from "../misc/settings";
 import "../screenplay/world.css";
 
@@ -25,6 +27,7 @@ const SettingsView = ({toggleSettings}: {toggleSettings: () => void}) => {
   const {settings, loaded: settingsLoaded} = useSettings();
 
   useEffect(() => onUserChange(setUser), []);
+  const accountName = user ? [user.firstName, user.lastName].filter(Boolean).join(" ") : undefined;
 
   useEffect(() => {
     if (!userId) { setLoaded("failed"); return; }
@@ -50,7 +53,8 @@ const SettingsView = ({toggleSettings}: {toggleSettings: () => void}) => {
 
         <div className="flex flex-col gap-6">
           <AccountSection user={user} loaded={loaded} />
-          <ScriptSection settings={settings} loaded={settingsLoaded} accountName={user && [user.firstName, user.lastName].filter(Boolean).join(" ")} />
+          <ScriptSection settings={settings} loaded={settingsLoaded} accountName={accountName} />
+          <DataSection author={authorFor(settings, accountName)} />
         </div>
       </div>
     </dialog>

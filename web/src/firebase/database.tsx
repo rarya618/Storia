@@ -297,7 +297,7 @@ export {
   addUser, getUser, updateUserName, isInvited, touchParents,
   updateFolderDetails, deleteFolder,
   updateProjectDetails, updateDocumentDetails, deleteProject, deleteDocument,
-  getProjectsQueryForOwner, getFoldersQueryForOwner,
+  getProjectsQueryForOwner, getFoldersQueryForOwner, getQueryForSpecificProperty,
   getProjectsQueryForFolder,
   writeFolderData, getFolderRef,
   writeProjectData, getProjectRef,
