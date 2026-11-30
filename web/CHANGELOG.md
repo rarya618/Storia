@@ -7,6 +7,7 @@ Every release of Storia's web app (`web/`, published as `storia-web`), newest fi
 - **Settings:** change your name, or your password after entering the current one, from Settings. Your new name shows at once in the sidebar and on home.
 - **Settings:** choose how your exported scripts are set: the author on the title page (a pen name or a writing team), A4 or US Letter paper, and scene numbers in the PDF's margins. They're kept with your account, so they're the same on every computer. A4 pages break in the same places as Letter, so page counts don't change.
 - **Settings:** Export all scripts downloads every draft you have as a Fountain file, in one ZIP arranged by folder and project, so you can keep your own copy.
+- **Settings:** Delete account removes your account and everything in it (scripts, their history, projects, boards, folders and settings) after you enter your password. It says what will go before you confirm.
 
 ## 0.14.4 (2026-11-27)
 

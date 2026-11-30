@@ -6,6 +6,7 @@ import { zip } from "@storia/core/misc/zip";
 import { loadEverything } from "../../firebase/everything";
 import { download } from "../../misc/download";
 import { logError } from "../../misc/monitoring";
+import DeleteAccount from "./DeleteAccount";
 
 const plural = (count: number, one: string, many = one + "s") => count + " " + (count === 1 ? one : many);
 
@@ -17,6 +18,7 @@ const DataSection = ({author}: {author?: string}) => {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string>();
   const [error, setError] = useState<string>();
+  const [deleting, setDeleting] = useState(false);
 
   const exportAll = async () => {
     if (busy) return;
@@ -54,6 +56,19 @@ const DataSection = ({author}: {author?: string}) => {
       </button>
       {error && <p role="alert" className="mt-3 text-sm text-[color:var(--signal)]">{error}</p>}
       <p className="mt-2 text-sm text-[color:var(--muted)]" role="status">{status}</p>
+
+      <div className="mt-4 border-t border-[color:var(--rule)] pt-4">
+        <button
+          id="settings-delete-action"
+          type="button"
+          onClick={() => setDeleting(true)}
+          className="text-sm font-bold text-[color:var(--ui)] underline decoration-[color:var(--hair-strong)] decoration-2 underline-offset-4 hover:decoration-[color:var(--ui)]"
+        >
+          Delete account…
+        </button>
+        <p className="mt-1.5 text-sm text-[color:var(--muted)]">Deletes your account and everything in it, for good.</p>
+      </div>
+      {deleting && <DeleteAccount onCancel={() => setDeleting(false)} />}
     </section>
   );
 };
