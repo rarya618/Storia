@@ -123,6 +123,23 @@ describe("layOut", () => {
   });
 });
 
+describe("scene numbers", () => {
+  it("numbers each heading's first line as the scene list does, an empty heading included", () => {
+    const script = [
+      block("action", "Before any scene."),
+      block("heading", "INT. KITCHEN - NIGHT, WHERE THE LONG HEADING GOES ON PAST THE END OF ONE LINE"),
+      block("action", "Quiet."),
+      block("heading", ""),
+      block("heading", "EXT. YARD - DAY"),
+    ];
+    const lines = layOut(script)[0].lines.filter((line): line is Line => line !== null);
+    expect(lines.filter(line => line.scene !== undefined).map(line => [line.scene, line.text.slice(0, 10)])).toEqual([
+      [1, "INT. KITCH"],
+      [3, "EXT. YARD "],
+    ]);
+  });
+});
+
 describe("layOutTitle", () => {
   it("centres the title in capitals with the author under it", () => {
     const lines = layOutTitle("The Long Way", "Sam Lee");

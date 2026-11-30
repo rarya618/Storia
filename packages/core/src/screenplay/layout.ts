@@ -21,6 +21,9 @@ export type Line = {
   italic?: boolean,
   underline?: boolean,
   block?: string,
+  // on a scene heading's first line, the scene's number as the scene list
+  // counts it, for a PDF that numbers scenes in its margins
+  scene?: number,
 };
 
 // a page's lines from the top of its 54, where null is a blank line
@@ -80,6 +83,10 @@ type Unit =
   | {kind: "block", before: number, type: ElementType, lines: Line[], opensAct: boolean};
 
 const unitsOf = (blocks: ScriptBlock[]): Unit[] => {
+  // every heading counts, an empty one too, so the numbers match the scene list's
+  const sceneOf = new Map<string, number>();
+  blocks.forEach(block => { if (block.type === "heading") sceneOf.set(block.id, sceneOf.size + 1); });
+
   const units: Unit[] = [];
   for (const block of blocks.filter(block => block.text.trim() !== "" && prints(block.type))) {
     const last = units[units.length - 1];
@@ -90,7 +97,10 @@ const unitsOf = (blocks: ScriptBlock[]): Unit[] => {
       const name = capitalise(block.text.trim()).replace(/\s*\(CONT'D\)\s*$/, "");
       units.push({kind: "speech", before: SETTINGS.character.before, cue: linesOf(block), name, parts: []});
     } else {
-      units.push({kind: "block", before: SETTINGS[block.type].before, type: block.type, lines: linesOf(block), opensAct: block.type === "act" && !closesAct(block)});
+      const lines = linesOf(block);
+      const scene = sceneOf.get(block.id);
+      if (scene && lines[0]) lines[0] = {...lines[0], scene};
+      units.push({kind: "block", before: SETTINGS[block.type].before, type: block.type, lines, opensAct: block.type === "act" && !closesAct(block)});
     }
   }
   return units;
