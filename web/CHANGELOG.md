@@ -4,6 +4,8 @@ Every release of Storia's web app (`web/`, published as `storia-web`), newest fi
 
 ## Unreleased
 
+## 0.15.1 (2026-12-01)
+
 - **Loading:** while Storia starts, and while History loads its versions or a version's page, Storia's logo turns its pages, the front sheet flipping over like a script page as the revision pages behind step forward, in place of the spinning ring.
 
 ## 0.15.0 (2026-11-30)
